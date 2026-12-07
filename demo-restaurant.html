@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saffron Kitchen – Demo website</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--red:#9b1c1c;--gold:#f4b942;--cream:#fff8ec;--ink:#2b1a12;--mut:#6f5b4d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--cream);line-height:1.6}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.demo{background:#111;color:#fff;text-align:center;font:600 13px system-ui,sans-serif;padding:8px 12px}
+.demo a{color:var(--gold)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.brand{font-size:24px;font-weight:700;color:var(--red)}
+.lg button{font:600 13px system-ui,sans-serif;border:1px solid var(--red);background:none;color:var(--red);padding:5px 10px;border-radius:6px;cursor:pointer}
+.lg button.on{background:var(--red);color:#fff}
+.hero{background:linear-gradient(rgba(60,15,5,.55),rgba(60,15,5,.75)),radial-gradient(circle at 30% 30%,#e07b39,#7a1d0c);color:#fff;text-align:center;padding:90px 20px 80px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin-bottom:12px}
+.hero p{font-size:19px;opacity:.92;margin-bottom:26px}
+.b{display:inline-block;font:700 16px system-ui,sans-serif;padding:13px 22px;border-radius:10px;text-decoration:none;margin:4px;cursor:pointer;border:0}
+.b.g{background:#25d366;color:#fff}.b.o{background:var(--gold);color:var(--ink)}
+section{padding:54px 0}
+h2{font-size:32px;color:var(--red);text-align:center;margin-bottom:28px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 40px}
+.it{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #d9c6ad;padding:12px 0}
+.it b{display:block;font-size:18px}.it small{color:var(--mut);font-family:system-ui,sans-serif}
+.it>span{font:700 17px system-ui,sans-serif;color:var(--red);white-space:nowrap}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 6px 20px -10px rgba(80,30,10,.3)}
+.card h3{color:var(--red);margin-bottom:6px}
+.map{height:190px;border-radius:14px;background:repeating-linear-gradient(45deg,#efe2cf 0 14px,#f6ecdd 14px 28px);display:grid;place-items:center;color:var(--mut);font:600 15px system-ui,sans-serif;margin-top:18px}
+footer{background:var(--ink);color:#e9dccb;text-align:center;padding:26px;font:14px system-ui,sans-serif}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;font:600 14px system-ui,sans-serif;padding:12px 18px;border-radius:10px;display:none;z-index:9}
+.en{display:none}html[lang=en] .en{display:revert}html[lang=en] .es{display:none}
+</style>
+</head>
+<body>
+<div class="demo"><span class="es">⚠️ Web de demostración – restaurante ficticio, diseño de ejemplo.</span><span class="en">⚠️ Demo website – fictional restaurant, sample design.</span> <a href="./">← Punjabi Web Studio</a></div>
+<div class="wrap"><nav><div class="brand">Saffron Kitchen</div><div class="lg"><button data-l="es">ES</button> <button data-l="en">EN</button></div></nav></div>
+<header class="hero">
+  <h1><span class="es">Auténtica cocina india y punjabi</span><span class="en">Authentic Indian & Punjabi food</span></h1>
+  <p><span class="es">Tandoori, curry y naan recién hecho · Para comer aquí, para llevar y a domicilio</span><span class="en">Tandoori, curries and fresh naan · Dine in, takeaway and delivery</span></p>
+  <a class="b g demoBtn">💬 <span class="es">Pedir por WhatsApp</span><span class="en">Order on WhatsApp</span></a>
+  <a class="b o" href="#menu"><span class="es">Ver la carta</span><span class="en">See the menu</span></a>
+</header>
+
+<section id="menu"><div class="wrap">
+  <h2><span class="es">Nuestra carta</span><span class="en">Our menu</span></h2>
+  <div class="menu">
+    <div class="it"><div><b>Samosa (2)</b><small><span class="es">Empanadillas de patata y guisantes</span><span class="en">Potato & pea pastries</span></small></div><span>4,50 €</span></div>
+    <div class="it"><div><b>Chicken Tikka</b><small><span class="es">Pollo marinado al horno tandoor</span><span class="en">Marinated chicken from the tandoor</span></small></div><span>9,90 €</span></div>
+    <div class="it"><div><b>Butter Chicken</b><small><span class="es">Pollo en salsa cremosa de tomate</span><span class="en">Chicken in creamy tomato sauce</span></small></div><span>11,50 €</span></div>
+    <div class="it"><div><b>Palak Paneer</b><small><span class="es">Queso fresco con espinacas</span><span class="en">Cottage cheese with spinach</span></small></div><span>10,50 €</span></div>
+    <div class="it"><div><b>Dal Makhani</b><small><span class="es">Lentejas negras a fuego lento</span><span class="en">Slow-cooked black lentils</span></small></div><span>8,90 €</span></div>
+    <div class="it"><div><b>Lamb Rogan Josh</b><small><span class="es">Cordero en salsa especiada</span><span class="en">Lamb in spiced gravy</span></small></div><span>13,50 €</span></div>
+    <div class="it"><div><b>Garlic Naan</b><small><span class="es">Pan de horno con ajo</span><span class="en">Oven bread with garlic</span></small></div><span>2,90 €</span></div>
+    <div class="it"><div><b>Mango Lassi</b><small><span class="es">Batido de yogur y mango</span><span class="en">Mango yoghurt drink</span></small></div><span>3,50 €</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2><span class="es">Visítanos</span><span class="en">Visit us</span></h2>
+  <div class="info">
+    <div class="card"><h3>🕒 <span class="es">Horario</span><span class="en">Opening hours</span></h3><p class="sans"><span class="es">Lun–Dom: 12:30–16:00 y 19:30–23:30</span><span class="en">Mon–Sun: 12:30–16:00 & 19:30–23:30</span></p></div>
+    <div class="card"><h3>📍 <span class="es">Dirección</span><span class="en">Address</span></h3><p class="sans"><span class="es">Calle de Ejemplo 1, Ciudad</span><span class="en">1 Example Street, City</span></p></div>
+    <div class="card"><h3>🛵 <span class="es">A domicilio</span><span class="en">Delivery</span></h3><p class="sans"><span class="es">Pide por WhatsApp y te lo llevamos.</span><span class="en">Order on WhatsApp and we deliver.</span></p></div>
+  </div>
+  <div class="map">📍 <span class="es">Aquí va el mapa de Google</span><span class="en">Google Map goes here</span></div>
+</div></section>
+
+<footer>© Saffron Kitchen (<span class="es">ficticio</span><span class="en">fictional</span>) · <span class="es">Diseño de</span><span class="en">Design by</span> Punjabi Web Studio</footer>
+<div class="toast" id="t"><span class="es">Esto es una demo – en tu web este botón abrirá tu WhatsApp.</span><span class="en">This is a demo – on your site this button opens your WhatsApp.</span></div>
+<script>
+function L(l){document.documentElement.lang=l;document.querySelectorAll('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.l===l))}
+document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>L(b.dataset.l));
+L((navigator.language||'es').startsWith('es')?'es':'en');
+document.querySelectorAll('.demoBtn').forEach(b=>b.onclick=()=>{const t=document.getElementById('t');t.style.display='block';setTimeout(()=>t.style.display='none',3000)});
+</script>
+</body>
+</html>
