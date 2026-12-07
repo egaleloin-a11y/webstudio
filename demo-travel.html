@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlueSky Viajes – Demo website</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--blue:#0b4f8a;--sky:#e8f3fc;--ink:#10243a;--mut:#567089;--acc:#ff7a1a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+.demo{background:#111;color:#fff;text-align:center;font-weight:600;font-size:13px;padding:8px 12px}
+.demo a{color:#ffd08a}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.brand{font-size:22px;font-weight:800;color:var(--blue)}.brand i{font-style:normal;color:var(--acc)}
+.lg button{font-weight:700;font-size:13px;border:1px solid var(--blue);background:none;color:var(--blue);padding:5px 10px;border-radius:6px;cursor:pointer}
+.lg button.on{background:var(--blue);color:#fff}
+.hero{background:linear-gradient(160deg,#0b4f8a,#1d7fc9 60%,#7cc4f2);color:#fff;padding:70px 0 90px}
+.hero h1{font-size:clamp(32px,5.5vw,54px);line-height:1.1;margin-bottom:12px;max-width:640px}
+.hero p{font-size:18px;opacity:.95;max-width:560px;margin-bottom:24px}
+.b{display:inline-block;font-weight:700;font-size:16px;padding:13px 22px;border-radius:10px;text-decoration:none;margin:4px 6px 4px 0;cursor:pointer;border:0}
+.b.g{background:#25d366;color:#fff}.b.w{background:#fff;color:var(--blue)}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:-46px}
+.rt{background:#fff;border-radius:14px;padding:18px;box-shadow:0 12px 30px -14px rgba(11,79,138,.45)}
+.rt b{display:block;font-size:17px}.rt small{color:var(--mut)}.rt>span{display:block;margin-top:8px;color:var(--acc);font-weight:800}
+section{padding:56px 0}
+h2{font-size:30px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--sky);border-radius:14px;padding:22px}
+.card div{font-size:28px}.card h3{margin:6px 0}.card p{color:var(--mut);font-size:15px}
+.why{display:flex;flex-wrap:wrap;gap:10px}
+.why>span{border:1.5px solid var(--blue);color:var(--blue);border-radius:999px;padding:8px 14px;font-weight:600}
+footer{background:var(--ink);color:#c8d6e5;text-align:center;padding:26px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;font-weight:600;font-size:14px;padding:12px 18px;border-radius:10px;display:none;z-index:9}
+.en{display:none}html[lang=en] .en{display:revert}html[lang=en] .es{display:none}
+</style>
+</head>
+<body>
+<div class="demo"><span class="es">⚠️ Web de demostración – agencia ficticia, diseño de ejemplo. Precios inventados.</span><span class="en">⚠️ Demo website – fictional agency, sample design. Prices are made up.</span> <a href="./">← Punjabi Web Studio</a></div>
+<div class="wrap"><nav><div class="brand">BlueSky <i>Viajes</i></div><div class="lg"><button data-l="es">ES</button> <button data-l="en">EN</button></div></nav></div>
+<header class="hero"><div class="wrap">
+  <h1><span class="es">Vuelos a India, Pakistán y todo el mundo</span><span class="en">Flights to India, Pakistan and worldwide</span></h1>
+  <p><span class="es">Los mejores precios, atención en español, inglés, punjabi e hindi. Te buscamos el billete y tú solo haces la maleta.</span><span class="en">Great prices, help in Spanish, English, Punjabi and Hindi. We find your ticket – you just pack your bag.</span></p>
+  <a class="b g demoBtn">💬 <span class="es">Pedir precio por WhatsApp</span><span class="en">Ask for a price on WhatsApp</span></a>
+  <a class="b w demoBtn">📞 <span class="es">Llamar</span><span class="en">Call us</span></a>
+</div></header>
+
+<div class="wrap"><div class="routes">
+  <div class="rt"><b>Barcelona → Amritsar</b><small><span class="es">ida y vuelta</span><span class="en">return</span></small><span><span class="es">desde</span><span class="en">from</span> 6xx €</span></div>
+  <div class="rt"><b>Madrid → Delhi</b><small><span class="es">ida y vuelta</span><span class="en">return</span></small><span><span class="es">desde</span><span class="en">from</span> 5xx €</span></div>
+  <div class="rt"><b>Milano → Amritsar</b><small><span class="es">ida y vuelta</span><span class="en">return</span></small><span><span class="es">desde</span><span class="en">from</span> 6xx €</span></div>
+  <div class="rt"><b>Valencia → Lahore</b><small><span class="es">ida y vuelta</span><span class="en">return</span></small><span><span class="es">desde</span><span class="en">from</span> 6xx €</span></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2><span class="es">Nuestros servicios</span><span class="en">Our services</span></h2>
+  <div class="grid">
+    <div class="card"><div>✈️</div><h3><span class="es">Billetes de avión</span><span class="en">Flight tickets</span></h3><p><span class="es">Comparamos aerolíneas para darte el mejor precio.</span><span class="en">We compare airlines to get you the best price.</span></p></div>
+    <div class="card"><div>🏖️</div><h3><span class="es">Paquetes de vacaciones</span><span class="en">Holiday packages</span></h3><p><span class="es">Vuelo + hotel para familias y grupos.</span><span class="en">Flight + hotel for families and groups.</span></p></div>
+    <div class="card"><div>🧳</div><h3><span class="es">Equipaje y cambios</span><span class="en">Baggage & changes</span></h3><p><span class="es">Te ayudamos a cambiar fechas o añadir maletas.</span><span class="en">We help you change dates or add bags.</span></p></div>
+    <div class="card"><div>📄</div><h3><span class="es">Ayuda con documentos</span><span class="en">Help with forms</span></h3><p><span class="es">Te ayudamos a rellenar formularios de viaje.</span><span class="en">We help you fill in travel forms.</span></p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2><span class="es">¿Por qué nosotros?</span><span class="en">Why choose us?</span></h2>
+  <div class="why">
+    <span>🗣️ <span class="es">Hablamos tu idioma</span><span class="en">We speak your language</span></span>
+    <span>💶 <span class="es">Precios claros</span><span class="en">Clear prices</span></span>
+    <span>📱 <span class="es">Atención por WhatsApp</span><span class="en">WhatsApp support</span></span>
+    <span>🕒 <span class="es">Abierto 7 días</span><span class="en">Open 7 days</span></span>
+  </div>
+</div></section>
+
+<footer>© BlueSky Viajes (<span class="es">ficticio</span><span class="en">fictional</span>) · <span class="es">Diseño de</span><span class="en">Design by</span> Punjabi Web Studio</footer>
+<div class="toast" id="t"><span class="es">Esto es una demo – en tu web este botón abrirá tu WhatsApp o tu teléfono.</span><span class="en">This is a demo – on your site this button opens your WhatsApp or phone.</span></div>
+<script>
+function L(l){document.documentElement.lang=l;document.querySelectorAll('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.l===l))}
+document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>L(b.dataset.l));
+L((navigator.language||'es').startsWith('es')?'es':'en');
+document.querySelectorAll('.demoBtn').forEach(b=>b.onclick=()=>{const t=document.getElementById('t');t.style.display='block';setTimeout(()=>t.style.display='none',3000)});
+</script>
+</body>
+</html>
