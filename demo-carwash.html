@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1f3a">
+<title>Shaan Car Wash – Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1f3a; --navy2:#10305a; --blue:#1479ff; --cyan:#19c5e6;
+  --bg:#f3f7fc; --card:#ffffff; --ink:#0f1c2e; --muted:#5b6b80;
+  --line:#dbe5f1; --gold:#ffc83d; --ok:#12a150; --bad:#d64545;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.demo-bar{background:var(--gold);color:#3b2a00;text-align:center;font-size:13px;font-weight:600;padding:7px 12px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,31,58,.96);backdrop-filter:blur(8px);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.logo{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;font-size:19px}
+.top nav{display:flex;gap:20px;font-size:14px;font-weight:600}
+.top nav a{opacity:.85}
+.top nav a:hover{opacity:1;color:var(--cyan)}
+.lang{border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:20px;padding:6px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.lang:hover{background:#fff;color:var(--navy)}
+@media(max-width:700px){.top nav{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 55%,#1c5fb8 100%);padding:64px 0 78px}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(28px,5.4vw,48px);line-height:1.2;max-width:640px;margin-bottom:14px}
+.hero p{font-size:clamp(15px,2.4vw,18px);max-width:560px;opacity:.9;margin-bottom:26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;border:0;border-radius:30px;padding:13px 26px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#2a1f00;box-shadow:0 8px 22px rgba(255,200,61,.35)}
+.btn-line{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.fact{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:8px 16px;font-size:14px;font-weight:600}
+.bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),rgba(255,255,255,.08));animation:rise 12s infinite ease-in}
+.b1{width:70px;height:70px;right:12%;bottom:-80px}
+.b2{width:36px;height:36px;right:26%;bottom:-50px;animation-delay:3s}
+.b3{width:110px;height:110px;right:3%;bottom:-130px;animation-delay:6s}
+.b4{width:24px;height:24px;right:38%;bottom:-40px;animation-delay:9s}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-520px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bubble{animation:none;opacity:.35;bottom:20px}}
+
+/* sections */
+section{padding:56px 0}
+.sec-h{text-align:center;margin-bottom:30px}
+.sec-h h2{font-size:clamp(24px,4vw,34px);margin-bottom:6px}
+.sec-h p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(15,28,46,.05)}
+.card.pop{border:2px solid var(--blue);box-shadow:0 10px 30px rgba(20,121,255,.18)}
+.tag{position:absolute;top:-12px;left:18px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:3px 12px;border-radius:20px}
+.card .ic{font-size:34px;margin-bottom:8px}
+.card h3{font-size:20px;margin-bottom:2px}
+.card .d{color:var(--muted);font-size:14px;margin-bottom:12px}
+.card ul{list-style:none;margin-bottom:16px;flex:1}
+.card li{font-size:14px;padding:3px 0 3px 22px;position:relative}
+.card li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+.prices{display:flex;gap:10px;margin-bottom:12px}
+.pchip{flex:1;background:var(--bg);border-radius:12px;padding:8px 10px;text-align:center}
+.pchip small{display:block;font-size:12px;color:var(--muted)}
+.pchip b{font-size:20px;color:var(--navy)}
+.dur{font-size:13px;color:var(--muted);margin-bottom:12px}
+.btn-blue{background:var(--blue);color:#fff;width:100%;font-size:15px;padding:11px}
+.addons-box{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.addons-box h3{margin-bottom:4px}
+.addons-box>p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.addon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.addon{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:14px;padding:12px 14px}
+.addon .ai{font-size:24px}
+.addon .at{flex:1;font-weight:600;font-size:14px}
+.addon .at small{display:block;font-weight:400;color:var(--muted)}
+.addon .ap{font-size:13px;color:var(--navy);text-align:right;white-space:nowrap}
+
+/* booking */
+.book{background:linear-gradient(180deg,#e8f1fc,var(--bg))}
+.book-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}
+@media(max-width:900px){.book-grid{grid-template-columns:1fr}}
+.panel,.summary{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 6px 20px rgba(15,28,46,.05)}
+.panel h4{font-size:16px;margin:22px 0 10px;color:var(--navy)}
+.panel h4:first-child{margin-top:0}
+.seg{display:flex;gap:10px}
+.seg button{flex:1;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px;font:inherit;font-weight:600;cursor:pointer;font-size:15px}
+.seg button.on{border-color:var(--blue);background:#eaf3ff;color:var(--blue)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;background:#fff}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt.sel{border-color:var(--blue);background:#eaf3ff}
+.opt.dis{opacity:.6;cursor:default;background:#f0f6ee;border-color:#cfe6d6}
+.o-ic{font-size:24px}
+.o-tx{flex:1;font-weight:700;font-size:15px}
+.o-tx small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.o-pr{font-weight:700;color:var(--navy);white-space:nowrap}
+.o-pr em{font-style:normal;color:var(--ok);font-size:13px}
+input[type=text],input[type=tel],input[type=date]{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;background:#fff;margin-bottom:10px}
+input:focus{outline:none;border-color:var(--blue)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:4px}
+.slot{border:2px solid var(--line);background:#fff;border-radius:10px;padding:9px 4px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.slot.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.slot:disabled{background:#f1f3f6;color:#a2adbb;text-decoration:line-through;cursor:not-allowed}
+.hint{color:var(--muted);font-size:14px;grid-column:1/-1}
+.summary{position:sticky;top:78px}
+.summary h4{font-size:18px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.row span:first-child{color:var(--muted)}
+.row span:last-child{font-weight:600;text-align:right}
+.total{display:flex;justify-content:space-between;align-items:center;margin:14px 0}
+.total span:first-child{font-weight:700}
+.total b{font-size:30px;color:var(--navy)}
+.btn-wa{background:#25d366;color:#fff;width:100%;font-size:16px}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.err{color:var(--bad);font-size:14px;font-weight:600;margin-top:10px;min-height:20px}
+.done{display:none;margin-top:12px;background:#e8f8ee;border:1px solid #b9e5c8;border-radius:12px;padding:12px;font-size:14px;color:#0c6a36}
+
+/* contact */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.info .box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.info .box b{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
+.info .box div{font-weight:600;font-size:17px}
+footer{background:var(--navy);color:#b8c6da;text-align:center;padding:26px 16px;font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="demo-bar" data-i18n="demoBar"></div>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="logo">🚿</span><span id="brandName"></span></a>
+    <nav>
+      <a href="#services" data-i18n="navServices"></a>
+      <a href="#book" data-i18n="navBook"></a>
+      <a href="#contact" data-i18n="navContact"></a>
+    </nav>
+    <button class="lang" id="langBtn" type="button">Català</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><span class="bubble b4"></span>
+  <div class="wrap">
+    <h1 data-i18n="heroTitle"></h1>
+    <p data-i18n="heroSub"></p>
+    <div class="btns">
+      <a class="btn btn-gold" href="#book" data-i18n="ctaBook"></a>
+      <a class="btn btn-line" href="#services" data-i18n="ctaPrices"></a>
+    </div>
+    <div class="facts">
+      <span class="fact">🕗 <span data-i18n="f1"></span></span>
+      <span class="fact">🚗 <span data-i18n="f2"></span></span>
+      <span class="fact">💬 <span data-i18n="f3"></span></span>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-h"><h2 data-i18n="svcTitle"></h2><p data-i18n="svcSub"></p></div>
+    <div class="cards" id="svcCards"></div>
+    <div class="addons-box">
+      <h3 data-i18n="addonsTitle"></h3>
+      <p data-i18n="addonsSub"></p>
+      <div class="addon-grid" id="addonGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="sec-h"><h2 data-i18n="bookTitle"></h2><p data-i18n="bookSub"></p></div>
+    <div class="book-grid">
+      <div class="panel">
+        <h4 data-i18n="step1"></h4>
+        <div class="seg" id="vehBtns"></div>
+
+        <h4 data-i18n="step2"></h4>
+        <div class="opts" id="pkgList"></div>
+
+        <h4 data-i18n="step3"></h4>
+        <div class="opts" id="addonList"></div>
+
+        <h4 data-i18n="step4"></h4>
+        <input type="date" id="dateIn">
+        <div class="slots" id="slots"></div>
+
+        <h4 data-i18n="step5"></h4>
+        <input type="text" id="nameIn" autocomplete="name" data-i18n-ph="phName">
+        <input type="tel" id="phoneIn" autocomplete="tel" inputmode="tel" data-i18n-ph="phPhone">
+        <input type="text" id="plateIn" data-i18n-ph="phPlate">
+      </div>
+      <aside class="summary" id="summary"></aside>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-h"><h2 data-i18n="contactTitle"></h2></div>
+    <div class="info">
+      <div class="box"><b data-i18n="hoursL"></b><div data-i18n="hoursV"></div></div>
+      <div class="box"><b data-i18n="addrL"></b><div data-i18n="addrV"></div></div>
+      <div class="box"><b data-i18n="phoneL"></b><div id="shopPhone"></div></div>
+    </div>
+  </div>
+</section>
+
+<footer><span id="footName"></span> · <span data-i18n="footer"></span></footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ====== ਦੁਕਾਨ ਦੀ ਸੈਟਿੰਗ: ਇੱਥੇ ਬਦਲੋ ====== */
+var CONFIG = {
+  shopName: { es: 'Shaan Car Wash', ca: 'Shaan Car Wash' },
+  whatsapp: '34631637569',      // ਦੁਕਾਨ ਦਾ WhatsApp ਨੰਬਰ (ਦੇਸ਼ ਦੇ ਕੋਡ ਨਾਲ, ਬਿਨਾਂ + ਦੇ)
+  phoneShow: '+34 631 63 75 69', // ਸਾਈਟ 'ਤੇ ਦਿਖਣ ਵਾਲਾ ਨੰਬਰ
+  currency: '€',
+  open: 8 * 60,                 // ਸਵੇਰੇ 8:00
+  close: 20 * 60,               // ਸ਼ਾਮ 8:00
+  slot: 30,                     // ਸਮੇਂ ਦਾ ਵਕਫ਼ਾ (ਮਿੰਟ)
+  maxPerDay: 12                 // ਇੱਕ ਦਿਨ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਬੁਕਿੰਗਾਂ (12 ਜਾਂ 15 ਕਰ ਸਕਦੇ ਹੋ)
+};
+
+/* ====== Servicios y precios / Serveis i preus ====== */
+var VEHICLES = {
+  car: { icon: '🚗', es: 'Turismo', ca: 'Cotxe' },
+  suv: { icon: '🚙', es: 'SUV / todoterreno', ca: 'SUV / tot terreny' }
+};
+
+var PACKAGES = [
+  { id: 'ext', icon: '🚿', price: { car: 8, suv: 12 }, mins: 30, includes: [],
+    name: { es: 'Lavado exterior', ca: 'Rentat exterior' },
+    desc: { es: 'Solo el exterior del coche', ca: 'Només l’exterior del cotxe' },
+    items: {
+      es: ['Lavado completo con champú', 'Neumáticos y llantas', 'Cristales exteriores', 'Secado a mano'],
+      ca: ['Rentat complet amb xampú', 'Pneumàtics i llantes', 'Vidres exteriors', 'Assecat a mà'] } },
+  { id: 'int', icon: '🧽', price: { car: 10, suv: 15 }, mins: 40, includes: [],
+    name: { es: 'Limpieza interior', ca: 'Neteja interior' },
+    desc: { es: 'Aspirado y limpieza del interior', ca: 'Aspirat i neteja de l’interior' },
+    items: {
+      es: ['Aspirado de asientos y suelo', 'Salpicadero y puertas', 'Cristales interiores', 'Limpieza del maletero'],
+      ca: ['Aspirat de seients i terra', 'Tauler i portes', 'Vidres interiors', 'Neteja del maleter'] } },
+  { id: 'both', icon: '🚗', price: { car: 15, suv: 22 }, mins: 60, includes: [], popular: true,
+    name: { es: 'Interior + Exterior', ca: 'Interior + Exterior' },
+    desc: { es: 'Limpieza completa estándar', ca: 'Neteja completa estàndard' },
+    items: {
+      es: ['Lavado exterior completo', 'Aspirado y limpieza interior', 'Todos los cristales', 'Brillo de neumáticos'],
+      ca: ['Rentat exterior complet', 'Aspirat i neteja interior', 'Tots els vidres', 'Brillantor de pneumàtics'] } },
+  { id: 'full', icon: '✨', price: { car: 70, suv: 95 }, mins: 180, includes: ['seats', 'roof', 'carpet'],
+    name: { es: 'Limpieza profunda (tapicería)', ca: 'Neteja profunda (tapisseria)' },
+    desc: { es: 'Todo incluido: asientos, techo y moqueta', ca: 'Tot inclòs: seients, sostre i moqueta' },
+    items: {
+      es: ['Limpieza completa interior y exterior', 'Lavado profundo de asientos', 'Limpieza del techo', 'Lavado de moqueta y alfombrillas', 'Acabado de plásticos'],
+      ca: ['Neteja completa interior i exterior', 'Rentat profund de seients', 'Neteja del sostre', 'Rentat de moqueta i estoretes', 'Acabat de plàstics'] } }
+];
+
+var ADDONS = [
+  { id: 'seats', icon: '💺', price: { car: 35, suv: 45 }, mins: 60,
+    name: { es: 'Lavado profundo de asientos', ca: 'Rentat profund de seients' },
+    desc: { es: 'Tela o piel', ca: 'Tela o pell' } },
+  { id: 'roof', icon: '☁️', price: { car: 20, suv: 25 }, mins: 30,
+    name: { es: 'Limpieza del techo', ca: 'Neteja del sostre' },
+    desc: { es: 'Techo interior y manchas', ca: 'Sostre interior i taques' } },
+  { id: 'carpet', icon: '🧺', price: { car: 25, suv: 35 }, mins: 40,
+    name: { es: 'Lavado de moqueta', ca: 'Rentat de moqueta' },
+    desc: { es: 'Suelo y alfombrillas', ca: 'Terra i estoretes' } },
+  { id: 'engine', icon: '🔧', price: { car: 20, suv: 25 }, mins: 20,
+    name: { es: 'Limpieza del motor', ca: 'Neteja del motor' },
+    desc: { es: 'Compartimento del motor', ca: 'Compartiment del motor' } },
+  { id: 'polish', icon: '💎', price: { car: 35, suv: 50 }, mins: 60,
+    name: { es: 'Pulido y cera', ca: 'Polit i cera' },
+    desc: { es: 'Brillo y protección', ca: 'Brillantor i protecció' } }
+];
+
+/* ====== Idiomas / Llengües ====== */
+var TXT = {
+  es: {
+    demoBar: 'Esto es una demo. El nombre, los precios y los números son de ejemplo.',
+    navServices: 'Servicios', navBook: 'Reservar', navContact: 'Contacto',
+    heroTitle: 'Tu coche, limpio y reluciente',
+    heroSub: 'Exterior, interior o limpieza profunda con asientos y techo. Elige tu hora online y olvídate de las colas.',
+    ctaBook: 'Reservar ahora', ctaPrices: 'Ver precios',
+    f1: 'De 8:00 a 20:00', f2: 'Turismos y SUV', f3: 'Reserva por WhatsApp',
+    svcTitle: 'Servicios y precios', svcSub: 'El precio depende del tipo de vehículo.',
+    popular: 'Más popular', choose: 'Elegir',
+    addonsTitle: 'Servicios extra', addonsSub: 'Puedes añadirlos a cualquier servicio.',
+    bookTitle: 'Reserva tu cita', bookSub: 'Reserva tu hora en cinco pasos.',
+    step1: '1. Tipo de vehículo', step2: '2. Elige el servicio', step3: '3. Extras (opcional)',
+    step4: '4. Fecha y hora', step5: '5. Tus datos',
+    left: 'Reservas disponibles este día:', dayFull: 'Este día ya no quedan reservas. Elige otra fecha.', errTaken: 'Esa hora acaba de ocuparse. Elige otra.',
+    pickDate: 'Primero elige una fecha.', noSlots: 'No hay horas libres este día. Elige otra fecha.',
+    phName: 'Tu nombre', phPhone: 'Teléfono', phPlate: 'Matrícula (opcional)',
+    sumTitle: 'Tu reserva', sumVeh: 'Vehículo', sumSvc: 'Servicio', sumAdd: 'Extras',
+    sumDur: 'Duración aprox.', sumWhen: 'Fecha y hora', sumTotal: 'Total', none: '—', included: 'incluido',
+    btnBook: 'Reservar por WhatsApp',
+    note: 'La reserva se envía al taller como mensaje de WhatsApp y te la confirmarán.',
+    errName: 'Escribe tu nombre.', errPhone: 'Escribe un teléfono válido.', errDate: 'Elige una fecha.', errTime: 'Elige una hora.',
+    done: 'Se ha abierto WhatsApp. Pulsa "Enviar" para que el taller reciba tu reserva.',
+    contactTitle: 'Información del taller', hoursL: 'Horario', hoursV: 'De 8:00 a 20:00',
+    addrL: 'Dirección', addrV: 'Manresa (Barcelona)', phoneL: 'Teléfono / WhatsApp',
+    footer: 'Sitio de demostración', hr: 'h', mn: 'min',
+    msgHi: 'Hola, quisiera reservar una cita:',
+    msgName: 'Nombre', msgPhone: 'Teléfono', msgPlate: 'Matrícula', msgVeh: 'Vehículo', msgSvc: 'Servicio',
+    msgAdd: 'Extras', msgWhen: 'Fecha / hora', msgDur: 'Duración aprox.', msgTotal: 'Total'
+  },
+  ca: {
+    demoBar: 'Això és una demo. El nom, els preus i els números són d’exemple.',
+    navServices: 'Serveis', navBook: 'Reservar', navContact: 'Contacte',
+    heroTitle: 'El teu cotxe, net i lluent',
+    heroSub: 'Exterior, interior o neteja profunda amb seients i sostre. Tria l’hora en línia i oblida’t de les cues.',
+    ctaBook: 'Reserva ara', ctaPrices: 'Veure preus',
+    f1: 'De 8:00 a 20:00', f2: 'Cotxes i SUV', f3: 'Reserva per WhatsApp',
+    svcTitle: 'Serveis i preus', svcSub: 'El preu depèn del tipus de vehicle.',
+    popular: 'Més popular', choose: 'Triar',
+    addonsTitle: 'Serveis extra', addonsSub: 'Els pots afegir a qualsevol servei.',
+    bookTitle: 'Reserva la teva cita', bookSub: 'Reserva la teva hora en cinc passos.',
+    step1: '1. Tipus de vehicle', step2: '2. Tria el servei', step3: '3. Extres (opcional)',
+    step4: '4. Data i hora', step5: '5. Les teves dades',
+    left: 'Reserves disponibles aquest dia:', dayFull: 'Aquest dia ja no queden reserves. Tria una altra data.', errTaken: 'Aquesta hora s’acaba d’ocupar. Tria’n una altra.',
+    pickDate: 'Primer tria una data.', noSlots: 'No hi ha hores lliures aquest dia. Tria una altra data.',
+    phName: 'El teu nom', phPhone: 'Telèfon', phPlate: 'Matrícula (opcional)',
+    sumTitle: 'La teva reserva', sumVeh: 'Vehicle', sumSvc: 'Servei', sumAdd: 'Extres',
+    sumDur: 'Durada aprox.', sumWhen: 'Data i hora', sumTotal: 'Total', none: '—', included: 'inclòs',
+    btnBook: 'Reservar per WhatsApp',
+    note: 'La reserva s’envia al taller com a missatge de WhatsApp i te la confirmaran.',
+    errName: 'Escriu el teu nom.', errPhone: 'Escriu un telèfon vàlid.', errDate: 'Tria una data.', errTime: 'Tria una hora.',
+    done: 'S’ha obert WhatsApp. Prem "Envia" perquè el taller rebi la teva reserva.',
+    contactTitle: 'Informació del taller', hoursL: 'Horari', hoursV: 'De 8:00 a 20:00',
+    addrL: 'Adreça', addrV: 'Manresa (Barcelona)', phoneL: 'Telèfon / WhatsApp',
+    footer: 'Lloc de demostració', hr: 'h', mn: 'min',
+    msgHi: 'Hola, voldria reservar una cita:',
+    msgName: 'Nom', msgPhone: 'Telèfon', msgPlate: 'Matrícula', msgVeh: 'Vehicle', msgSvc: 'Servei',
+    msgAdd: 'Extres', msgWhen: 'Data / hora', msgDur: 'Durada aprox.', msgTotal: 'Total'
+  }
+};
+
+/* ====== ਸਥਿਤੀ ====== */
+var lang = 'es';
+var state = { veh: 'car', pkg: 'both', addons: {}, date: '', time: '' };
+
+function $(s){ return document.querySelector(s); }
+function T(k){ return TXT[lang][k]; }
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function money(n){ return CONFIG.currency + n; }
+function timeStr(m){ return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+function ymd(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function dmy(s){ var p = s.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+function durStr(m){
+  var h = Math.floor(m / 60), r = m % 60, out = [];
+  if (h) out.push(h + ' ' + T('hr'));
+  if (r) out.push(r + ' ' + T('mn'));
+  return out.join(' ');
+}
+function getPkg(id){ for (var i = 0; i < PACKAGES.length; i++) if (PACKAGES[i].id === id) return PACKAGES[i]; return PACKAGES[0]; }
+
+function calc(){
+  var p = getPkg(state.pkg);
+  var total = p.price[state.veh], mins = p.mins, added = [];
+  ADDONS.forEach(function(a){
+    if (state.addons[a.id] && p.includes.indexOf(a.id) === -1){
+      total += a.price[state.veh]; mins += a.mins; added.push(a);
+    }
+  });
+  return { p: p, total: total, mins: mins, added: added };
+}
+
+/* ਨਮੂਨੇ ਵਾਸਤੇ ਕੁਝ ਸਮੇਂ "ਭਰੇ ਹੋਏ" ਦਿਖਾਉਂਦੇ ਹਾਂ। ਅਸਲ ਉਪਲਬਧਤਾ ਲਈ ਡੇਟਾਬੇਸ ਚਾਹੀਦਾ ਹੈ। */
+function localList(){ try { return JSON.parse(localStorage.getItem('cw_bookings') || '[]'); } catch (e) { return []; } }
+function localSave(d, m){ try { var l = localList(); l.push(d + ':' + m); localStorage.setItem('cw_bookings', JSON.stringify(l)); } catch (e) {} }
+function dayLeft(d){
+  var n = 0;
+  for (var m = CONFIG.open; m < CONFIG.close; m += CONFIG.slot){ if (taken(d, m)) n++; }
+  return Math.max(0, CONFIG.maxPerDay - n);
+}
+function taken(d, m){
+  if (localList().indexOf(d + ':' + m) !== -1) return true;
+  var s = d + ':' + m, h = 0;
+  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h % 5 === 0;
+}
+
+/* ====== ਸਥਿਰ ਲਿਖਤ ====== */
+function applyStatic(){
+  document.documentElement.lang = lang;
+  document.title = CONFIG.shopName[lang] + (lang === 'es' ? ' – Demo' : ' – Demo');
+  $('#brandName').textContent = CONFIG.shopName[lang];
+  $('#footName').textContent = '© ' + CONFIG.shopName[lang];
+  $('#shopPhone').textContent = CONFIG.phoneShow;
+  $('#langBtn').textContent = lang === 'es' ? 'Català' : 'Español';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ el.textContent = T(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ el.placeholder = T(el.getAttribute('data-i18n-ph')); });
+}
+
+/* ====== ਸੇਵਾ ਕਾਰਡ ====== */
+function renderCards(){
+  var h = '';
+  PACKAGES.forEach(function(p){
+    h += '<div class="card' + (p.popular ? ' pop' : '') + '">';
+    if (p.popular) h += '<span class="tag">' + T('popular') + '</span>';
+    h += '<div class="ic">' + p.icon + '</div><h3>' + p.name[lang] + '</h3><div class="d">' + p.desc[lang] + '</div><ul>';
+    p.items[lang].forEach(function(it){ h += '<li>' + it + '</li>'; });
+    h += '</ul><div class="prices">' +
+      '<div class="pchip"><small>' + VEHICLES.car[lang] + '</small><b>' + money(p.price.car) + '</b></div>' +
+      '<div class="pchip"><small>' + VEHICLES.suv[lang] + '</small><b>' + money(p.price.suv) + '</b></div></div>' +
+      '<div class="dur">⏱ ' + durStr(p.mins) + '</div>' +
+      '<button type="button" class="btn btn-blue" data-pick="' + p.id + '">' + T('choose') + '</button></div>';
+  });
+  $('#svcCards').innerHTML = h;
+
+  var g = '';
+  ADDONS.forEach(function(a){
+    g += '<div class="addon"><span class="ai">' + a.icon + '</span><span class="at">' + a.name[lang] +
+      '<small>' + a.desc[lang] + '</small></span><span class="ap">' + money(a.price.car) + ' / ' + money(a.price.suv) + '</span></div>';
+  });
+  $('#addonGrid').innerHTML = g;
+}
+
+/* ====== ਬੁਕਿੰਗ ਹਿੱਸੇ ====== */
+function renderVeh(){
+  var h = '';
+  Object.keys(VEHICLES).forEach(function(k){
+    h += '<button type="button" data-veh="' + k + '" class="' + (state.veh === k ? 'on' : '') + '">' +
+      VEHICLES[k].icon + ' ' + VEHICLES[k][lang] + '</button>';
+  });
+  $('#vehBtns').innerHTML = h;
+}
+
+function renderPkgs(){
+  var h = '';
+  PACKAGES.forEach(function(p){
+    var sel = state.pkg === p.id;
+    h += '<label class="opt' + (sel ? ' sel' : '') + '"><input type="radio" name="pkg" value="' + p.id + '"' + (sel ? ' checked' : '') + '>' +
+      '<span class="o-ic">' + p.icon + '</span><span class="o-tx">' + p.name[lang] + '<small>' + p.desc[lang] + ' · ' + durStr(p.mins) + '</small></span>' +
+      '<span class="o-pr">' + money(p.price[state.veh]) + '</span></label>';
+  });
+  $('#pkgList').innerHTML = h;
+}
+
+function renderAddons(){
+  var p = getPkg(state.pkg), h = '';
+  ADDONS.forEach(function(a){
+    var inc = p.includes.indexOf(a.id) !== -1;
+    var on = inc || !!state.addons[a.id];
+    h += '<label class="opt' + (on ? ' sel' : '') + (inc ? ' dis' : '') + '"><input type="checkbox" value="' + a.id + '"' + (on ? ' checked' : '') + (inc ? ' disabled' : '') + '>' +
+      '<span class="o-ic">' + a.icon + '</span><span class="o-tx">' + a.name[lang] + '<small>' + a.desc[lang] + '</small></span>' +
+      '<span class="o-pr">' + (inc ? '<em>' + T('included') + '</em>' : '+' + money(a.price[state.veh])) + '</span></label>';
+  });
+  $('#addonList').innerHTML = h;
+}
+
+function renderSlots(){
+  var box = $('#slots'), mins = calc().mins;
+  if (!state.date){ box.innerHTML = '<p class="hint">' + T('pickDate') + '</p>'; return; }
+  var now = new Date(), isToday = state.date === ymd(now);
+  var nowMin = now.getHours() * 60 + now.getMinutes();
+  var h = '', free = 0, stillValid = false;
+  for (var m = CONFIG.open; m + mins <= CONFIG.close; m += CONFIG.slot){
+    var dis = (isToday && m < nowMin + 30) || taken(state.date, m);
+    if (!dis) free++;
+    if (!dis && state.time === String(m)) stillValid = true;
+    h += '<button type="button" class="slot' + (state.time === String(m) && !dis ? ' on' : '') + '" data-time="' + m + '"' + (dis ? ' disabled' : '') + '>' + timeStr(m) + '</button>';
+  }
+  if (!stillValid) state.time = '';
+  var left = dayLeft(state.date);
+  if (left === 0){ state.time = ''; box.innerHTML = '<p class="hint">' + T('dayFull') + '</p>'; return; }
+  box.innerHTML = free ? '<p class="hint"><b>' + T('left') + ' ' + left + ' / ' + CONFIG.maxPerDay + '</b></p>' + h : '<p class="hint">' + T('noSlots') + '</p>';
+}
+
+function renderSummary(){
+  var c = calc(), v = VEHICLES[state.veh];
+  var addTxt = c.added.length ? c.added.map(function(a){ return a.name[lang]; }).join(', ') : T('none');
+  var when = state.date ? dmy(state.date) + (state.time ? ' · ' + timeStr(+state.time) : '') : T('none');
+  $('#summary').innerHTML =
+    '<h4>' + T('sumTitle') + '</h4>' +
+    '<div class="row"><span>' + T('sumVeh') + '</span><span>' + v.icon + ' ' + v[lang] + '</span></div>' +
+    '<div class="row"><span>' + T('sumSvc') + '</span><span>' + c.p.name[lang] + '</span></div>' +
+    '<div class="row"><span>' + T('sumAdd') + '</span><span>' + addTxt + '</span></div>' +
+    '<div class="row"><span>' + T('sumDur') + '</span><span>' + durStr(c.mins) + '</span></div>' +
+    '<div class="row"><span>' + T('sumWhen') + '</span><span>' + when + '</span></div>' +
+    '<div class="total"><span>' + T('sumTotal') + '</span><b>' + money(c.total) + '</b></div>' +
+    '<button type="button" class="btn btn-wa" id="sendBtn">💬 ' + T('btnBook') + '</button>' +
+    '<div class="err" id="errBox"></div>' +
+    '<div class="done" id="doneBox">' + T('done') + '</div>' +
+    '<p class="note">' + T('note') + '</p>';
+}
+
+function renderBooking(){
+  renderVeh(); renderPkgs(); renderAddons(); renderSlots(); renderSummary();
+}
+function renderAll(){
+  applyStatic(); renderCards(); renderBooking();
+}
+
+/* ====== ਭੇਜਣਾ ====== */
+function send(){
+  var name = $('#nameIn').value.trim();
+  var phone = $('#phoneIn').value.trim();
+  var plate = $('#plateIn').value.trim();
+  var err = $('#errBox');
+  var digits = phone.replace(/\D/g, '');
+  if (name.length < 2){ err.textContent = T('errName'); return; }
+  if (digits.length < 9){ err.textContent = T('errPhone'); return; }
+  if (!state.date){ err.textContent = T('errDate'); return; }
+  if (!state.time){ err.textContent = T('errTime'); return; }
+  if (dayLeft(state.date) <= 0 || taken(state.date, +state.time)){ err.textContent = T('errTaken'); renderSlots(); return; }
+  err.textContent = '';
+
+  var c = calc(), v = VEHICLES[state.veh];
+  var lines = [
+    T('msgHi'), '',
+    T('msgName') + ': ' + name,
+    T('msgPhone') + ': ' + phone
+  ];
+  if (plate) lines.push(T('msgPlate') + ': ' + plate);
+  lines.push(
+    T('msgVeh') + ': ' + v[lang],
+    T('msgSvc') + ': ' + c.p.name[lang]
+  );
+  if (c.added.length) lines.push(T('msgAdd') + ': ' + c.added.map(function(a){ return a.name[lang]; }).join(', '));
+  lines.push(
+    T('msgWhen') + ': ' + dmy(state.date) + ' ' + timeStr(+state.time),
+    T('msgDur') + ': ' + durStr(c.mins),
+    T('msgTotal') + ': ' + money(c.total)
+  );
+  var url = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(lines.join('\n'));
+  window.open(url, '_blank');
+  $('#doneBox').style.display = 'block';
+  localSave(state.date, +state.time);
+  renderSlots();
+}
+
+/* ====== ਘਟਨਾਵਾਂ ====== */
+document.addEventListener('click', function(e){
+  var t = e.target;
+  var pick = t.closest('[data-pick]');
+  if (pick){
+    state.pkg = pick.getAttribute('data-pick');
+    renderBooking();
+    $('#book').scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+  var veh = t.closest('[data-veh]');
+  if (veh){ state.veh = veh.getAttribute('data-veh'); renderBooking(); return; }
+  var slot = t.closest('[data-time]');
+  if (slot && !slot.disabled){ state.time = slot.getAttribute('data-time'); renderSlots(); renderSummary(); return; }
+  if (t.closest('#sendBtn')){ send(); return; }
+  if (t.closest('#langBtn')){ lang = lang === 'es' ? 'ca' : 'es'; renderAll(); return; }
+});
+
+document.addEventListener('change', function(e){
+  var t = e.target;
+  if (t.name === 'pkg'){ state.pkg = t.value; state.time = ''; renderBooking(); return; }
+  if (t.type === 'checkbox' && t.closest('#addonList')){ state.addons[t.value] = t.checked; state.time = ''; renderBooking(); return; }
+  if (t.id === 'dateIn'){ state.date = t.value; state.time = ''; renderSlots(); renderSummary(); }
+});
+
+/* ਤਾਰੀਖ਼ ਦੀ ਹੱਦ: ਅੱਜ ਤੋਂ 60 ਦਿਨ ਤੱਕ */
+(function(){
+  var d = new Date(), max = new Date();
+  max.setDate(max.getDate() + 60);
+  var inp = $('#dateIn');
+  inp.min = ymd(d); inp.max = ymd(max);
+})();
+
+renderAll();
+})();
+</script>
+</body>
+</html>
