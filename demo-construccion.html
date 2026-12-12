@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construcciones Bages – Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2430;--mut:#667085;--bg:#f6f4ef;--card:#fff;--org:#f08a00;--org2:#c96f00;--dark:#222a36;--line:#e6e2d8;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.demo{background:#111;color:#ffd9a0;font-size:12px;text-align:center;padding:6px 10px}
+header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
+.brand{font-weight:800;font-size:18px;letter-spacing:.2px}
+.brand span{color:var(--org)}
+nav{display:flex;gap:18px;align-items:center;font-size:14px}
+nav a{color:#dfe3ea;text-decoration:none}
+nav a:hover{color:#fff}
+.lang{background:transparent;border:1px solid #5b6575;color:#fff;border-radius:20px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.hero{background:linear-gradient(135deg,#222a36 0%,#33404f 60%,#f08a00 160%);color:#fff;padding:70px 0 64px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.15;font-weight:800;max-width:700px}
+.hero h1 em{font-style:normal;color:var(--org)}
+.hero p{margin:16px 0 26px;max-width:560px;color:#d5dae3;font-size:16px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:13px 22px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none}
+.btn-or{background:var(--org);color:#1b1200}
+.btn-or:hover{background:#ffa21f}
+.btn-line{background:transparent;color:#fff;border:1.5px solid #8b95a5;margin-left:8px}
+.btn-wa{background:var(--wa);color:#04361a;width:100%;font-size:16px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:14px;color:#e8ebf1}
+.facts span::before{content:"✔ ";color:var(--org)}
+section{padding:56px 0}
+h2{font-size:clamp(24px,4vw,32px);font-weight:800;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:.15s}
+.svc:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.svc .ic{font-size:30px}
+.svc h3{font-size:17px;margin:8px 0 4px}
+.svc p{font-size:14px;color:var(--mut)}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{padding:20px;border-left:4px solid var(--org);background:var(--bg);border-radius:0 12px 12px 0}
+.step::before{counter-increment:s;content:counter(s);display:inline-block;background:var(--org);color:#1b1200;font-weight:800;width:28px;height:28px;border-radius:50%;text-align:center;line-height:28px;margin-bottom:8px}
+.step h3{font-size:16px}
+.step p{font-size:14px;color:var(--mut)}
+.form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:720px;margin:0 auto}
+.form label.t{display:block;font-weight:600;font-size:14px;margin:18px 0 8px}
+.form label.t:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--dark);border-color:var(--dark);color:#fff}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--org);border-color:var(--org)}
+textarea{min-height:100px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}nav a.hide{display:none}.btn-line{margin:10px 0 0}}
+.err{color:#c0262d;font-size:14px;margin-top:12px;min-height:18px}
+.done{display:none;background:#e7f8ee;color:#136638;border-radius:10px;padding:12px;margin-top:12px;font-size:14px}
+.note{font-size:12px;color:var(--mut);margin-top:12px;text-align:center}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.cbox small{color:var(--mut);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.cbox b{font-size:17px}
+footer{background:var(--dark);color:#aeb6c4;text-align:center;padding:22px;font-size:13px}
+.wafab{position:fixed;right:16px;bottom:16px;background:var(--wa);color:#04361a;border-radius:30px;padding:12px 18px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:30;font-size:14px}
+</style>
+</head>
+<body>
+<div class="demo" data-i18n="demoBar"></div>
+<header>
+  <div class="wrap">
+    <div class="brand" id="brand"></div>
+    <nav>
+      <a class="hide" href="#servicios" data-i18n="navSvc"></a>
+      <a class="hide" href="#proceso" data-i18n="navProc"></a>
+      <a href="#presupuesto" data-i18n="navQuote"></a>
+      <button class="lang" id="langBtn" type="button">Català</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1 id="heroT"></h1>
+    <p data-i18n="heroSub"></p>
+    <a class="btn btn-or" href="#presupuesto" data-i18n="ctaQuote"></a>
+    <a class="btn btn-line" href="#servicios" data-i18n="ctaSvc"></a>
+    <div class="facts"><span data-i18n="f1"></span><span data-i18n="f2"></span><span data-i18n="f3"></span></div>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="wrap">
+    <h2 data-i18n="svcTitle"></h2>
+    <p class="sub" data-i18n="svcSub"></p>
+    <div class="grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<section id="proceso" class="alt">
+  <div class="wrap">
+    <h2 data-i18n="procTitle"></h2>
+    <p class="sub" data-i18n="procSub"></p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section id="presupuesto">
+  <div class="wrap">
+    <h2 data-i18n="qTitle"></h2>
+    <p class="sub" data-i18n="qSub"></p>
+    <div class="form">
+      <label class="t" data-i18n="qWork"></label>
+      <div class="chips" id="chips"></div>
+
+      <label class="t" data-i18n="qPlace"></label>
+      <div class="two">
+        <input id="town" data-i18n-ph="phTown" autocomplete="address-level2">
+        <select id="prop"></select>
+      </div>
+
+      <label class="t" data-i18n="qWhen"></label>
+      <select id="when"></select>
+
+      <label class="t" data-i18n="qDesc"></label>
+      <textarea id="desc" data-i18n-ph="phDesc"></textarea>
+
+      <label class="t" data-i18n="qYou"></label>
+      <div class="two">
+        <input id="nameIn" data-i18n-ph="phName" autocomplete="name">
+        <input id="phoneIn" data-i18n-ph="phPhone" type="tel" autocomplete="tel">
+      </div>
+
+      <div class="err" id="err"></div>
+      <button type="button" class="btn btn-wa" id="sendBtn">💬 <span data-i18n="btnSend"></span></button>
+      <div class="done" id="done" data-i18n="done"></div>
+      <p class="note" data-i18n="note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2 data-i18n="cTitle"></h2><p class="sub"></p>
+    <div class="contact">
+      <div class="cbox"><small data-i18n="cHours"></small><b data-i18n="cHoursV"></b></div>
+      <div class="cbox"><small data-i18n="cAddr"></small><b data-i18n="cAddrV"></b></div>
+      <div class="cbox"><small data-i18n="cPhone"></small><b id="shopPhone"></b></div>
+    </div>
+  </div>
+</section>
+
+<footer><span id="foot"></span> · <span data-i18n="footer"></span></footer>
+<a class="wafab" id="waFab" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+<script>
+(function(){
+'use strict';
+var CONFIG = {
+  name: { es: 'Construcciones Bages', ca: 'Construccions Bages' },
+  whatsapp: '34631637569',          // número de WhatsApp (con prefijo de país, sin +)
+  phoneShow: '+34 631 63 75 69'
+};
+var lang = 'es';
+var WORKS = [
+  { id: 'reforma', icon: '🏠', es: 'Reforma integral', ca: 'Reforma integral',
+    d: { es: 'Renovamos tu vivienda o local de arriba abajo.', ca: 'Renovem el teu habitatge o local de dalt a baix.' } },
+  { id: 'bano', icon: '🚿', es: 'Baño', ca: 'Bany',
+    d: { es: 'Reforma de baños: plato de ducha, alicatado y fontanería.', ca: 'Reforma de banys: plat de dutxa, enrajolat i lampisteria.' } },
+  { id: 'cocina', icon: '🍳', es: 'Cocina', ca: 'Cuina',
+    d: { es: 'Cocinas nuevas con muebles, encimera y electrodomésticos.', ca: 'Cuines noves amb mobles, tauler i electrodomèstics.' } },
+  { id: 'obra', icon: '🧱', es: 'Obra nueva', ca: 'Obra nova',
+    d: { es: 'Casas, naves y ampliaciones desde los cimientos.', ca: 'Cases, naus i ampliacions des dels fonaments.' } },
+  { id: 'tejado', icon: '🏚️', es: 'Tejado y cubiertas', ca: 'Teulada i cobertes',
+    d: { es: 'Arreglo de goteras, aislamiento y cubiertas nuevas.', ca: 'Arranjament de goteres, aïllament i cobertes noves.' } },
+  { id: 'fachada', icon: '🎨', es: 'Fachada y pintura', ca: 'Façana i pintura',
+    d: { es: 'Rehabilitación de fachadas, pintura interior y exterior.', ca: 'Rehabilitació de façanes, pintura interior i exterior.' } },
+  { id: 'suelos', icon: '🪵', es: 'Suelos y alicatados', ca: 'Terres i enrajolats',
+    d: { es: 'Colocación de baldosas, parquet y microcemento.', ca: 'Col·locació de rajoles, parquet i microciment.' } },
+  { id: 'otro', icon: '🛠️', es: 'Otro trabajo', ca: 'Un altre treball',
+    d: { es: 'Cuéntanos qué necesitas y lo estudiamos.', ca: 'Explica’ns què necessites i ho estudiem.' } }
+];
+var TXT = {
+  es: {
+    demoBar: 'Esto es una demo. El nombre, los datos y los textos son de ejemplo.',
+    navSvc: 'Servicios', navProc: 'Cómo trabajamos', navQuote: 'Presupuesto',
+    heroT: 'Construimos y reformamos <em>con garantía</em>',
+    heroSub: 'Cuéntanos qué obra necesitas y recibe tu presupuesto por WhatsApp, sin compromiso.',
+    ctaQuote: 'Pedir presupuesto', ctaSvc: 'Ver servicios',
+    f1: 'Presupuesto sin compromiso', f2: 'Respuesta rápida por WhatsApp', f3: 'Trabajo garantizado',
+    svcTitle: 'Qué hacemos', svcSub: 'Toda clase de obras, grandes y pequeñas.',
+    procTitle: 'Cómo trabajamos', procSub: 'Un proceso sencillo y transparente.',
+    steps: [['Nos cuentas tu obra', 'Rellenas el formulario en un minuto. Puedes añadir todos los detalles que quieras.'],
+            ['Te respondemos por WhatsApp', 'Te escribimos para aclarar dudas y, si hace falta, concertamos una visita.'],
+            ['Recibes el presupuesto', 'Te enviamos un presupuesto claro, con precios y plazos.'],
+            ['Empezamos la obra', 'Si te encaja, fijamos fecha y nos ponemos manos a la obra.']],
+    qTitle: 'Pide tu presupuesto', qSub: 'Elige el tipo de trabajo y envíanoslo por WhatsApp.',
+    qWork: '¿Qué trabajo necesitas? (puedes elegir varios)', qPlace: 'Ubicación y tipo de inmueble',
+    qWhen: '¿Cuándo quieres empezar?', qDesc: 'Cuéntanos más (opcional)', qYou: 'Tus datos',
+    phTown: 'Población (p. ej. Manresa)', phDesc: 'Medidas aproximadas, estado actual, qué quieres cambiar...',
+    phName: 'Tu nombre', phPhone: 'Teléfono',
+    props: ['Tipo de inmueble', 'Piso', 'Casa / chalet', 'Local comercial', 'Nave / otro'],
+    whens: ['Elige una opción', 'Lo antes posible', 'En 1-3 meses', 'Más adelante', 'Solo estoy mirando precios'],
+    btnSend: 'Pedir presupuesto por WhatsApp',
+    done: 'Se ha abierto WhatsApp. Pulsa "Enviar" para que recibamos tu solicitud.',
+    note: 'Tu solicitud llega como mensaje de WhatsApp. Presupuesto sin compromiso.',
+    errWork: 'Elige al menos un tipo de trabajo.', errName: 'Escribe tu nombre.', errPhone: 'Escribe un teléfono válido.',
+    cTitle: 'Contacto', cHours: 'Horario', cHoursV: 'Lun–Vie 8:00–18:00',
+    cAddr: 'Zona de trabajo', cAddrV: 'Manresa y el Bages', cPhone: 'Teléfono / WhatsApp',
+    footer: 'Sitio de demostración',
+    msgHi: 'Hola, me gustaría pedir un presupuesto:',
+    mWork: 'Trabajo', mTown: 'Población', mProp: 'Inmueble', mWhen: 'Inicio', mDesc: 'Detalles', mName: 'Nombre', mPhone: 'Teléfono'
+  },
+  ca: {
+    demoBar: 'Això és una demo. El nom, les dades i els textos són d’exemple.',
+    navSvc: 'Serveis', navProc: 'Com treballem', navQuote: 'Pressupost',
+    heroT: 'Construïm i reformem <em>amb garantia</em>',
+    heroSub: 'Explica’ns quina obra necessites i rep el teu pressupost per WhatsApp, sense compromís.',
+    ctaQuote: 'Demanar pressupost', ctaSvc: 'Veure serveis',
+    f1: 'Pressupost sense compromís', f2: 'Resposta ràpida per WhatsApp', f3: 'Treball garantit',
+    svcTitle: 'Què fem', svcSub: 'Tota mena d’obres, grans i petites.',
+    procTitle: 'Com treballem', procSub: 'Un procés senzill i transparent.',
+    steps: [['Ens expliques la teva obra', 'Omples el formulari en un minut. Pots afegir tots els detalls que vulguis.'],
+            ['Et responem per WhatsApp', 'T’escrivim per aclarir dubtes i, si cal, concertem una visita.'],
+            ['Reps el pressupost', 'T’enviem un pressupost clar, amb preus i terminis.'],
+            ['Comencem l’obra', 'Si t’encaixa, fixem data i ens posem mans a l’obra.']],
+    qTitle: 'Demana el teu pressupost', qSub: 'Tria el tipus de treball i envia’ns-el per WhatsApp.',
+    qWork: 'Quin treball necessites? (pots triar-ne diversos)', qPlace: 'Ubicació i tipus d’immoble',
+    qWhen: 'Quan vols començar?', qDesc: 'Explica’ns més (opcional)', qYou: 'Les teves dades',
+    phTown: 'Població (p. ex. Manresa)', phDesc: 'Mides aproximades, estat actual, què vols canviar...',
+    phName: 'El teu nom', phPhone: 'Telèfon',
+    props: ['Tipus d’immoble', 'Pis', 'Casa / xalet', 'Local comercial', 'Nau / altre'],
+    whens: ['Tria una opció', 'Com abans millor', 'En 1-3 mesos', 'Més endavant', 'Només miro preus'],
+    btnSend: 'Demanar pressupost per WhatsApp',
+    done: 'S’ha obert WhatsApp. Prem "Envia" perquè rebem la teva sol·licitud.',
+    note: 'La teva sol·licitud arriba com a missatge de WhatsApp. Pressupost sense compromís.',
+    errWork: 'Tria almenys un tipus de treball.', errName: 'Escriu el teu nom.', errPhone: 'Escriu un telèfon vàlid.',
+    cTitle: 'Contacte', cHours: 'Horari', cHoursV: 'Dl–Dv 8:00–18:00',
+    cAddr: 'Zona de treball', cAddrV: 'Manresa i el Bages', cPhone: 'Telèfon / WhatsApp',
+    footer: 'Lloc de demostració',
+    msgHi: 'Hola, voldria demanar un pressupost:',
+    mWork: 'Treball', mTown: 'Població', mProp: 'Immoble', mWhen: 'Inici', mDesc: 'Detalls', mName: 'Nom', mPhone: 'Telèfon'
+  }
+};
+var chosen = {};
+function $(s){ return document.querySelector(s); }
+function T(k){ return TXT[lang][k]; }
+
+function render(){
+  document.documentElement.lang = lang;
+  document.title = CONFIG.name[lang] + ' – Demo';
+  $('#brand').innerHTML = CONFIG.name[lang].replace(/^(\S+)/, '<span>$1</span>');
+  $('#foot').textContent = '© ' + CONFIG.name[lang];
+  $('#shopPhone').textContent = CONFIG.phoneShow;
+  $('#langBtn').textContent = lang === 'es' ? 'Català' : 'Español';
+  $('#heroT').innerHTML = T('heroT');
+  $('#waFab').href = 'https://wa.me/' + CONFIG.whatsapp;
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ el.textContent = T(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ el.placeholder = T(el.getAttribute('data-i18n-ph')); });
+
+  $('#svcGrid').innerHTML = WORKS.map(function(w){
+    return '<div class="svc"><div class="ic">' + w.icon + '</div><h3>' + w[lang] + '</h3><p>' + w.d[lang] + '</p></div>';
+  }).join('');
+  $('#steps').innerHTML = T('steps').map(function(s){ return '<div class="step"><h3>' + s[0] + '</h3><p>' + s[1] + '</p></div>'; }).join('');
+  $('#chips').innerHTML = WORKS.map(function(w){
+    return '<button type="button" class="chip' + (chosen[w.id] ? ' on' : '') + '" data-w="' + w.id + '">' + w.icon + ' ' + w[lang] + '</button>';
+  }).join('');
+  fillSel('#prop', T('props')); fillSel('#when', T('whens'));
+}
+function fillSel(sel, arr){
+  var el = $(sel), cur = el.selectedIndex > 0 ? el.selectedIndex : 0;
+  el.innerHTML = arr.map(function(t, i){ return '<option value="' + i + '">' + t + '</option>'; }).join('');
+  el.selectedIndex = cur;
+}
+
+function send(){
+  var ids = WORKS.filter(function(w){ return chosen[w.id]; });
+  var name = $('#nameIn').value.trim(), phone = $('#phoneIn').value.trim();
+  var err = $('#err');
+  if (!ids.length){ err.textContent = T('errWork'); return; }
+  if (name.length < 2){ err.textContent = T('errName'); return; }
+  if (phone.replace(/\D/g, '').length < 9){ err.textContent = T('errPhone'); return; }
+  err.textContent = '';
+  var town = $('#town').value.trim(), desc = $('#desc').value.trim();
+  var pi = $('#prop').selectedIndex, wi = $('#when').selectedIndex;
+  var L = [T('msgHi'), '', T('mWork') + ': ' + ids.map(function(w){ return w[lang]; }).join(', ')];
+  if (town) L.push(T('mTown') + ': ' + town);
+  if (pi > 0) L.push(T('mProp') + ': ' + T('props')[pi]);
+  if (wi > 0) L.push(T('mWhen') + ': ' + T('whens')[wi]);
+  if (desc) L.push(T('mDesc') + ': ' + desc);
+  L.push('', T('mName') + ': ' + name, T('mPhone') + ': ' + phone);
+  window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(L.join('\n')), '_blank');
+  $('#done').style.display = 'block';
+}
+
+document.addEventListener('click', function(e){
+  var t = e.target;
+  var c = t.closest('[data-w]');
+  if (c){ var id = c.getAttribute('data-w'); chosen[id] = !chosen[id]; c.classList.toggle('on', !!chosen[id]); return; }
+  if (t.closest('#sendBtn')){ send(); return; }
+  if (t.closest('#langBtn')){ lang = lang === 'es' ? 'ca' : 'es'; render(); }
+});
+render();
+})();
+</script>
+</body>
+</html>
